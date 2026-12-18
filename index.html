@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Environmental Culture Hub</title>
+<style>
+:root{--bg:#f7f4ec;--card:#fff;--ink:#1b2233;--mut:#6a6f80;--line:#e6e0d0;--gold:#b8892b;--navy:#1d2b4f;--ok:#2e7d32;--okb:#e8f5e9;--bad:#c62828;--badb:#fdecea;--chip:#f1ead7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1424;--card:#171e35;--ink:#ece8dc;--mut:#9aa0b5;--line:#2a3354;--gold:#e0b457;--navy:#e0b457;--ok:#81c784;--okb:#14301a;--bad:#ef9a9a;--badb:#3a1a1a;--chip:#222b4a}}
+:root[data-theme="dark"]{--bg:#0f1424;--card:#171e35;--ink:#ece8dc;--mut:#9aa0b5;--line:#2a3354;--gold:#e0b457;--navy:#e0b457;--ok:#81c784;--okb:#14301a;--bad:#ef9a9a;--badb:#3a1a1a;--chip:#222b4a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.7;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:12px 14px 60px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:6px 0 10px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:none;font:600 14px system-ui,sans-serif;cursor:pointer;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px}
+nav button.on{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.hero{background:linear-gradient(135deg,#1d2b4f,#0f1c3a 60%,#3b2f12);color:#f5ecd0;border-radius:18px;padding:30px 22px;margin:8px 0;animation:fade .9s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero h1{margin:0;font-size:34px;letter-spacing:.3px}.hero p{margin:6px 0 0;color:#d9cfae}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+h2{font:700 20px Georgia,serif;margin:0 0 8px;color:var(--navy)}h3{font-size:16px;margin:10px 0 4px}
+.sys{font-family:system-ui,sans-serif}
+.bar{height:10px;border-radius:9px;background:var(--chip);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#e9c46a)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.lc{cursor:pointer;border-top:4px solid var(--gold)}.lc small{color:var(--mut)}
+.row{padding:8px 0;border-top:1px solid var(--line)}.row:first-of-type{border:0}.row b{color:var(--gold)}
+.mm{display:flex;flex-direction:column;align-items:center;gap:10px}
+.mc{background:var(--navy);color:var(--bg);border-radius:99px;padding:10px 22px;font-weight:700;text-align:center;box-shadow:0 4px 14px #0003}
+.mb{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;width:100%;position:relative;padding-top:14px}
+.mb:before{content:"";position:absolute;top:0;left:12%;right:12%;border-top:2px dashed var(--gold)}
+.bn{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:8px 12px}
+.bn b{color:var(--c)}.bn ul{margin:4px 0 0;padding-left:18px;font-size:14px}
+.q{padding:10px 0;border-top:1px solid var(--line)}.q:first-of-type{border:0}
+.tag{font:600 11px system-ui;background:var(--chip);border-radius:99px;padding:2px 9px;color:var(--mut)}
+button.o{display:block;width:100%;text-align:left;margin:5px 0;font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.ok{background:var(--okb)!important;border-color:var(--ok)!important}.bd{background:var(--badb)!important;border-color:var(--bad)!important}
+.why{display:none;margin-top:6px;padding:8px 12px;border-radius:10px;border:1px dashed var(--line);font-size:14px}
+.btn{font:600 14px system-ui;cursor:pointer;border-radius:10px;border:1px solid var(--gold);background:var(--card);color:var(--ink);padding:7px 14px;margin:3px 4px 3px 0}
+.btn.p{background:var(--gold);color:#fff}
+.score{font:700 20px system-ui;text-align:center;padding:10px}
+.ct{background:var(--chip);border-radius:10px;padding:8px 12px;margin:8px 0}.ct em{color:var(--mut);font-size:14px;display:block}
+#tb{position:absolute;display:none;z-index:20;font:600 13px system-ui;background:var(--navy);color:var(--bg);border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+#tp{position:absolute;display:none;z-index:20;max-width:300px;background:var(--card);border:1px solid var(--gold);border-radius:10px;padding:10px 12px;font:15px/1.6 system-ui;direction:rtl;box-shadow:0 6px 20px #0004}
+
+/* Dark is the default; light only when explicitly chosen */
+:root{--bg:#0f1424;--card:#171e35;--ink:#ece8dc;--mut:#9aa0b5;--line:#2a3354;--gold:#e0b457;--navy:#e0b457;--ok:#81c784;--okb:#14301a;--bad:#ef9a9a;--badb:#3a1a1a;--chip:#222b4a;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f7f4ec;--card:#fff;--ink:#1b2233;--mut:#6a6f80;--line:#e6e0d0;--gold:#b8892b;--navy:#1d2b4f;--ok:#2e7d32;--okb:#e8f5e9;--bad:#c62828;--badb:#fdecea;--chip:#f1ead7;color-scheme:light}
+</style>
+<script>try{if(localStorage.getItem("envTheme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body>
+<div class="wrap"><nav id="nav"></nav><div id="v"></div></div>
+<button id="tb">ترجم ⇄ AR</button><div id="tp"></div>
+<script>
+(function(){
+var L=[
+{t:"Understanding our Environment",d:"30/9/2026",
+sum:[["Science","A systematic, dynamic process for learning about the world and testing our understanding; a search for order in nature. Scientists collect data and develop theories, models and laws."],
+["Systems (2A, 2B)","Systems have inputs, flows and outputs of matter and energy, and feedback affects them. Life, human systems and Earth’s life-support system obey the law of conservation of matter and the two laws of thermodynamics."],
+["Ecology vs Environmental science","Ecology: a branch of biology that studies interactions between organisms and their environment. Environmental science: an interdisciplinary field (natural + social sciences) focused on how humans affect the environment and how we solve problems."],
+["3H-Qs","How does the natural world work? How does our environment affect us? How do we affect our environment? Applied goal: developing solutions."],
+["Not environmentalism","Environmental science is science, NOT advocacy. “Ecologist” can mean an activist or a scientist."],
+["Environment","Biotic factors (living) + abiotic factors (nonliving: climate, nutrients, chemicals, rocks)."],
+["Levels of organization","Individual → Population (same species, compete for resources) → Community (interacting populations) → Ecosystem (community + physical environment: terrestrial, aquatic, wetlands) → Biome (dominant vegetation) → Landscape → Biosphere (all life + its environment, thin like an apple peel)."],
+["Earth as a system","Climate, atmosphere, land, coastal zones, ocean. Life has existed ~4.54 billion years; humans ~100,000–150,000 years."]],
+mm:["Understanding our Environment",[["Science",["Search for order","Data, theories, models, laws","Systems: inputs, flows, outputs"]],["Ecology",["Branch of biology","Organisms ↔ environment"]],["Environmental science",["Interdisciplinary","3H-Qs","Not advocacy"]],["Environment",["Biotic (living)","Abiotic (nonliving)"]],["Levels",["Individual","Population","Community","Ecosystem","Biome","Landscape","Biosphere"]]]],
+ct:[["What are the characteristics of living things?","Think: cells, metabolism, growth, reproduction, response to stimuli, homeostasis, adaptation."],["Mention (a) the law of conservation of matter and (b) the two laws of thermodynamics.","Hint (general knowledge): matter is neither created nor destroyed; 1st law: energy is conserved; 2nd law: energy quality degrades (entropy increases)."]]},
+{t:"Human Pressure on Earth & Sustainability",d:"7/10/2026",
+sum:[["Earth systems","Mostly in dynamic equilibrium (steady state, resiliency). Feedback: a change in one part changes another. Negative feedback counteracts the change; positive feedback intensifies it."],
+["Resources","Anything obtained from the environment to meet needs and wants. Renewable (e.g. sunlight) vs nonrenewable (e.g. oil). Timber and clean water are renewable only if not overused."],
+["Causes of problems","Population growth, unsustainable resource use, poverty, excluding environmental costs from market prices, managing nature with insufficient knowledge. Worldviews differ (DDT: safe in 1945, toxic today, still used against malaria)."],
+["Population","Over 9 (8.3) billion; driven by the agricultural and industrial revolutions; expected 11.4 billion by 2060. 1 in 4 people lives in extreme poverty. Malthus: growth → starvation, wars, disease; Ehrlich is Neo-Malthusian."],
+["Overpopulation","Human: too many people in an area (developing nations). Consumption: each person uses too large a share (developed nations). HDC: industrial, low growth, high per capita income (US, Canada, Japan). LDC: low industry, high fertility, high infant mortality (Bangladesh, Mali, Ethiopia). Per capita = “by head”."],
+["Tragedy of the commons","Garrett Hardin, 1968: a commons is open to all; unregulated use depletes limited resources. Conflict: short-term welfare vs long-term environmental stability."],
+["Ecological footprint","Productive land and water needed to supply resources and absorb wastes. 11.4 billion ha ÷ 9 billion = 1.3 ha per person allotted, but the footprint is 2.3 ha. Hectare = 10,000 m² = 2.47 Fadan; Fadan = 4,800 m²."],
+["Decision steps","Identify problem → gather scientific information → propose solutions → project short/long-term advantages and disadvantages → decide and implement → evaluate consequences → revise."],
+["Sustainability","Meeting current needs without depleting the needs of future generations. Four principles: solar energy, biodiversity, population control, nutrient cycling. Science is applied in policy decisions, management practices (e.g. prescribed burning) and technology (fuel-cell, electric, solar cars)."]],
+mm:["Human Pressure & Sustainability",[["Earth systems",["Dynamic equilibrium","Negative feedback","Positive feedback"]],["Resources",["Renewable","Nonrenewable","Overuse limits both"]],["Population",["2 revolutions","Human vs consumption","HDC vs LDC","Malthus / Ehrlich"]],["Commons & footprint",["Hardin 1968","1.3 ha vs 2.3 ha"]],["Sustainability",["Solar energy","Biodiversity","Population control","Nutrient cycling"]]]],
+ct:[["How can we overcome the pollution problem in our country?","Link causes (population, waste, unpriced costs) to solutions (policy, technology, education)."],["How are our ecological footprints affecting Earth?","Use: 2.3 ha used vs 1.3 ha available per person."],["Activity 1: What is a carbon footprint? A water footprint? What are their categories?","Research task from the lecture."]]},
+{t:"Sustainable Society & the Scientific Method",d:"14/10/2026",
+sum:[["Natural capital","As footprints grow we deplete natural capital: natural resources (materials and energy) + natural services (air and water purification, free from ecosystems)."],
+["Social capital","Getting people with different views to talk and listen, finding common ground through understanding and trust, and working together (e.g. a national dialogue)."],
+["Sustainable society","1A: lives and economies depend on solar capital and natural capital. 1B: live off Earth’s natural income without depleting the capital. Growth should be planned to improve life quality for everyone without degrading life-support systems."],
+["Scientific method","Step-by-step testing of ideas with observations. Assumes fixed natural laws, events have causes, and senses + reason can describe nature. Results reject or fail to reject; they never confirm, so there are no facts in science."],
+["Observation → prediction","Observations (anything you can sense) must be measurable, repeatable, controllable. Hypothesis: educated guess. Prediction: expected result. Car example: won’t start (observation); battery is dead (hypothesis); new battery → starts (prediction)."],
+["Hypothesis, theory, paradigm","Hypothesis: testable guess. Theory: well-tested, widely accepted. Paradigm: dominant view that can shift. Peer review, publication and debate are part of the process."],
+["Variables & control","Independent: what you change. Dependent: what responds. Control: not altered, used for comparison. Manipulative experiments are strongest."],
+["Feedback & reasoning","Feedback allows self-reflection, other viewpoints, testing related hypotheses, multiple reasons. Inductive (Bacon): specific → general (metals heavier than water). Deductive (Aristotle): general → specific (all birds have wings → robins have wings)."]],
+mm:["Sustainable Society & Scientific Method",[["Capital",["Natural: resources + services","Social: trust + dialogue","Solar capital"]],["Scientific method",["Observation","Hypothesis","Prediction","Test","Results: reject / fail to reject"]],["Key terms",["Hypothesis","Theory","Paradigm"]],["Experiment",["Independent variable","Dependent variable","Control"]],["Reasoning",["Inductive: specific → general","Deductive: general → specific"]]]],
+ct:[["What do you know about BRICS?","Hint (general knowledge): a bloc of emerging economies; originally Brazil, Russia, India, China and South Africa. Check the current member list."]]},
+{t:"Solving Problems, Ethics & Worldviews",d:"21/10/2026",
+sum:[["Five stages","Scientific assessment → Risk analysis → Public education/involvement → Political action → Evaluation. Idealized: real life is rarely so neat."],
+["Lake Washington","1940s suburban sprawl; 10 sewage plants dumped effluent (↑nitrogen, ↑phosphorus) → cyanobacteria killed fish. Assessment: 1933 vs 1950 surveys. Risk analysis: new freshwater location + greater treatment. Public educated. Political action hard (many municipalities), not until 1963. Evaluation: cyanobacteria gone by 1975."],
+["Ethics & values","Ethics: how we value and perceive the environment; it influences decisions. Moral: right vs wrong. Values: ultimate worth. Instrumental value: a means (washing machine). Intrinsic value: in itself (pleasure, happiness)."],
+["Environmental ethics","Moral relationships between humans and the world: duties to other species, preventing premature extinction, which species to protect, obligations to future generations, equal protection from hazards for all."],
+["Four types","Universalists: principles universal, unchanging (Plato, Kant). Relativists: depend on person, society or situation (Sophists). Nihilists: no meaning, no reason to be moral (Schopenhauer). Utilitarians: greatest good for the greatest number (Bentham; Mill: educated, humanitarian principles)."],
+["Environmental justice","Poor people and minorities suffer more than their share of problems. The movement began with a protest against a toxic waste dump in an African-American community in North Carolina."],
+["Worldviews","Worldview: beliefs about the meaning and operation of the world. Environmental worldview: assumptions and values about how the world works and our role. Three: anthropocentric (human), biocentric (life), ecocentric (ecosystem)."],
+["Early philosophers","Preservation ethic: John Muir (protect unspoiled nature from use). Conservation ethic: Gifford Pinchot (wise use, greatest good, greatest number, longest time). Land ethic: Aldo Leopold (preserve integrity, stability, beauty of the biotic community)."]],
+mm:["Solving Problems, Ethics & Worldviews",[["Five stages",["Assessment","Risk analysis","Public education","Political action","Evaluation"]],["Lake Washington",["Cyanobacteria","Nutrients","1963 action","Gone by 1975"]],["Ethics",["Moral / values","Instrumental vs intrinsic","Universalists","Relativists","Nihilists","Utilitarians"]],["Worldviews",["Anthropocentric","Biocentric","Ecocentric"]],["Philosophers",["Muir: preservation","Pinchot: conservation","Leopold: land ethic"]]]],
+ct:[["What is your environmental worldview about the different wars now and their effects on our planet?","Open question: state your worldview (anthropocentric, biocentric or ecocentric) and support it."],["Group discussion: Is it OK to destroy a forest to create jobs? Are humans justified in driving other species to extinction?","Discussion questions from the lecture."]]}
+];
+var T=["T","F"].map(function(x){return x==="T"?"True":"False"});
+// [lecture, question, options, answerIndex, explanation, source]
+var Q=[
+[1,"Population is:",["A group of one species in one area","Multiple species in one area","All biomes on Earth","All nonliving things in one area"],0,"Population = same species, same area, interacting.","Past exam"],
+[1,"Wind, sunlight, wave energy and pressure are ______ components of the environment.",["abiotic","biotic","living","biological"],0,"Nonliving factors are abiotic.","Past exam"],
+[1,"A natural system of a community of organisms and its physical environment is a(n):",["Global earth system","Population","Biome","Ecosystem"],3,"Community + physical environment = ecosystem.","Past exam"],
+[1,"“The whole biotic and abiotic factors surrounding an organism is the environment.”",T,0,"Matches the definition.","Past exam"],
+[1,"“An interdisciplinary study of human relationship with other organisms and the earth” defines:",["Control","Variable","Environmental science","Ecology"],2,"Interdisciplinary = environmental science.","Past exam"],
+[1,"Ecology is best described as the study of:",["political systems","interactions between organisms and their environment","economic growth","technology only"],1,"Ecology = organisms ↔ environment.","Notes"],
+[1,"Environmental science is the same as environmental activism.",T,1,"It is science, not advocacy.","Notes"],
+[1,"A group of different species interacting in one area is a:",["Population","Community","Biome","Individual"],1,"Interacting populations of different species = community.","Practice"],
+[1,"The highest level of biological organization is the:",["Landscape","Biome","Ecosystem","Biosphere"],3,"Biosphere = all life + its environment.","Practice"],
+[2,"All of the following are renewable natural resources except:",["Flowing water","Wave energy","Timber","Sunlight"],2,"Exam key: timber, since it is renewable only if not overused.","Past exam"],
+[2,"The average amount of land and water required to provide a person with all the resources they consume:",["Biocentric footprint","Biological footprint","Ecological footprint","Geological footprint"],2,"Ecological footprint.","Past exam"],
+[2,"Countries with low industrialization, very high fertility, high infant mortality and low per capita income are LDCs.",T,0,"That is the LDC definition.","Past exam"],
+[2,"“Change triggers a response that counteracts the changing condition” is:",["Positive feedback","Negative feedback","A variable","A control"],1,"Negative feedback counteracts.","Past exam"],
+[2,"Which is a nonrenewable resource?",["Forest","Natural gas","Sunlight","Wind"],1,"Fossil fuels are nonrenewable.","Past exam"],
+[2,"The tragedy of the commons is associated with:",["Regulated private resources","Unregulated use of shared resources","Renewable energy","Peer review"],1,"Hardin, 1968.","Notes"],
+[2,"Consumption overpopulation is a problem mainly in:",["Developed nations","Developing nations","Oceans","Nowhere"],0,"Each person uses too large a share.","Practice"],
+[2,"Positive feedback counteracts the original change.",T,1,"It intensifies the change.","Practice"],
+[2,"If 1.3 ha are available per person but the footprint is 2.3 ha, we are:",["Under our share","Using more than our share","Exactly balanced","Unable to compare"],1,"2.3 > 1.3.","Practice"],
+[3,"“Sustainable development should consider only socially equitable decisions.”",T,1,"It meets present needs without compromising future generations.","Past exam"],
+[3,"Theory is a well-tested and widely accepted explanation validated by much previous research.",T,0,"Correct definition.","Past exam"],
+[3,"It may be altered in an experiment to see its effect on the outcome:",["Control","Variable","Theory","Paradigm"],1,"A variable is altered; a control is not.","Past exam"],
+[3,"It is not altered in the experiment:",["Control","Variable","Hypothesis","Prediction"],0,"Control.","Past exam"],
+[3,"Observations must be:",["Measurable","Repeatable","Controllable","All of them"],3,"Measurable, repeatable, controllable.","Past exam"],
+[3,"______ Reasoning is used to discover general principles.",["Inductive","Deductive","Variable","Control"],0,"Inductive: specific → general.","Lecture"],
+[3,"______ are tentative explanations of observations or educated guesses.",["Theories","Paradigms","Hypotheses","Predictions"],2,"Hypotheses.","Lecture"],
+[3,"Inductive reasoning proceeds from general to specific.",T,1,"That is deductive reasoning.","Lecture"],
+[3,"“If I replace the battery, the car will start” is a:",["Observation","Hypothesis","Prediction","Theory"],2,"A prediction follows from a hypothesis.","Practice"],
+[3,"Results that fail to reject a hypothesis prove it is true.",T,1,"They only support it.","Practice"],
+[4,"How many stages are there for addressing an environmental problem?",["4","5","6","7"],1,"Five stages.","Past exam"],
+[4,"An anthropocentric worldview considers the impact of an action on:",["Humans only","Animals only","Plants only","All living things"],0,"Human-centered.","Lecture"],
+[4,"Which ethic holds that resources should be used for the greatest good for the greatest number for the longest time?",["Preservation ethic","Land ethic","Conservation ethic","Biocentrism"],2,"Pinchot’s conservation ethic.","Lecture"],
+[4,"Which is NOT an application of science?",["Policy decisions","Technologies","Experimental results","Management practices"],2,"Applications: policy, management, technology.","Lecture"],
+[4,"Which statement is FALSE?",["Environment includes living and nonliving elements","Malthus favored population growth","Environmental science includes many disciplines","Theories are better supported than hypotheses"],1,"Malthus warned about growth.","Lecture"],
+[4,"What happens if results fail to reject a hypothesis?",["It is proven true","It is supported, not confirmed","It may be retested differently","Both b and c"],3,"Supported, not confirmed, and can be retested.","Lecture"],
+[4,"Which comes right after risk analysis in the five stages?",["Evaluation","Political action","Public education","Scientific assessment"],2,"Assessment → risk analysis → public education.","Practice"],
+[4,"Aldo Leopold’s land ethic asks people to:",["Use resources for profit","Preserve the integrity, stability and beauty of the biotic community","Avoid all use of nature","Maximize pleasure"],1,"People are part of nature.","Practice"],
+[4,"Which philosopher is linked to the preservation ethic?",["John Muir","Gifford Pinchot","Garrett Hardin","Francis Bacon"],0,"Muir: protect unspoiled nature.","Practice"]
+];
+var COL=["#b8892b","#2a7f62","#3b6fb6","#a8405b","#7a5cb0"];
+var P={};try{P=JSON.parse(localStorage.getItem("envP")||"{}")}catch(e){}
+function sv(){try{localStorage.setItem("envP",JSON.stringify(P))}catch(e){}}
+function g(i){return P["L"+i]||(P["L"+i]={})}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var nav=document.getElementById("nav"),v=document.getElementById("v");
+var tabs=["Home","L1","L2","L3","L4","Exam Bank","Progress"];
+tabs.forEach(function(n,i){var b=el("button",null,n);b.onclick=function(){go(i)};nav.appendChild(b)});var thb=el("button",null,"");function thLabel(){thb.textContent=document.documentElement.dataset.theme==="light"?"Dark":"Light"}thLabel();thb.onclick=function(){var light=document.documentElement.dataset.theme!=="light";if(light)document.documentElement.dataset.theme="light";else delete document.documentElement.dataset.theme;try{localStorage.setItem("envTheme",light?"light":"dark")}catch(e){}thLabel()};nav.appendChild(thb);
+function pct(i){var s=g(i);return Math.round(((s.s?1:0)+(s.m?1:0)+(s.c?1:0)+(s.q>=60?1:0))*25)}
+function go(i){[].forEach.call(nav.children,function(b,k){b.className=k===i?"on":""});v.textContent="";
+ if(i===0)home();else if(i<5)lec(i);else if(i===5)bank();else prog();window.scrollTo(0,0)}
+function home(){var h=el("div","hero");h.appendChild(el("h1",null,"Welcome"));h.appendChild(el("p",null,"Environmental Culture 1001-003 · Lectures 1–4 · Select any English text and tap “ترجم” for an Arabic translation."));v.appendChild(h);
+ var tot=Math.round([1,2,3,4].reduce(function(a,i){return a+pct(i)},0)/4),c=el("div","card sys");c.appendChild(el("h2",null,"Overall achievement: "+tot+"%"));var b=el("div","bar"),f=el("i");f.style.width=tot+"%";b.appendChild(f);c.appendChild(b);v.appendChild(c);
+ var gr=el("div","grid");[1,2,3,4].forEach(function(i){var d=el("div","card lc");d.appendChild(el("h3",null,"Lecture "+i));d.appendChild(el("div",null,L[i-1].t));d.appendChild(el("small",null,L[i-1].d+" · "+pct(i)+"% done"));d.onclick=function(){go(i)};gr.appendChild(d)});v.appendChild(gr)}
+function lec(i){var D=L[i-1],s=g(i);var c=el("div","card");c.appendChild(el("h2",null,"Lecture "+i+": "+D.t));var tr=el("div","tr");
+ D.sum.forEach(function(r){var w=el("div","row");w.appendChild(el("b",null,r[0]+": "));w.appendChild(document.createTextNode(r[1]));tr.appendChild(w)});c.appendChild(tr);
+ var m=el("button","btn"+(s.s?" p":""),s.s?"✓ Summary read":"Mark summary as read");m.onclick=function(){s.s=!s.s;sv();go(i)};c.appendChild(m);v.appendChild(c);
+ var mc=el("div","card");mc.appendChild(el("h2",null,"Mind map"));var mm=el("div","mm");mm.appendChild(el("div","mc",D.mm[0]));var mb=el("div","mb");
+ D.mm[1].forEach(function(b,k){var n=el("div","bn");n.style.setProperty("--c",COL[k%5]);n.appendChild(el("b",null,b[0]));var u=el("ul");b[1].forEach(function(x){u.appendChild(el("li",null,x))});n.appendChild(u);mb.appendChild(n)});mm.appendChild(mb);mc.appendChild(mm);
+ var m2=el("button","btn"+(s.m?" p":""),s.m?"✓ Mind map reviewed":"Mark mind map as reviewed");m2.onclick=function(){s.m=!s.m;sv();go(i)};mc.appendChild(m2);v.appendChild(mc);
+ var cc=el("div","card");cc.appendChild(el("h2",null,"Critical thinking"));
+ D.ct.forEach(function(x){var d=el("div","ct tr");d.appendChild(document.createTextNode(x[0]));d.appendChild(el("em",null,x[1]));cc.appendChild(d)});
+ var m3=el("button","btn"+(s.c?" p":""),s.c?"✓ Critical thinking done":"Mark critical thinking as done");m3.onclick=function(){s.c=!s.c;sv();go(i)};cc.appendChild(m3);v.appendChild(cc);
+ var qc=el("div","card");qc.appendChild(el("h2",null,"Lecture quiz"));qc.appendChild(quiz(Q.filter(function(q){return q[0]===i}),function(sc){s.q=Math.max(s.q||0,sc);sv()}));v.appendChild(qc)}
+function quiz(list,done){var w=el("div"),d=0,r=0,sc=el("div","score");
+ list.forEach(function(q,n){var b=el("div","q");b.appendChild(el("span","tag",q[5]+" · L"+q[0]));b.appendChild(el("h3",null,(n+1)+". "+q[1]));var y=el("div","why"),bs=[];
+  q[2].forEach(function(o,k){var x=el("button","o",o);bs.push(x);x.onclick=function(){bs.forEach(function(z){z.disabled=true});if(k===q[3]){x.classList.add("ok");r++}else{x.classList.add("bd");bs[q[3]].classList.add("ok")}
+   y.textContent="💡 "+q[4];y.style.display="block";d++;if(d===list.length){var p=Math.round(r/list.length*100);sc.textContent="Score: "+r+"/"+list.length+" ("+p+"%)";if(done)done(p)}};b.appendChild(x)});b.appendChild(y);w.appendChild(b)});
+ w.appendChild(sc);return w}
+function bank(){var c=el("div","card");c.appendChild(el("h2",null,"Exam bank ("+Q.length+" questions)"));var box=el("div");
+ ["All","Past exam","Lecture","Notes","Practice"].forEach(function(f){var b=el("button","btn",f);b.onclick=function(){box.textContent="";box.appendChild(quiz(Q.filter(function(q){return f==="All"||q[5]===f})))};c.appendChild(b)});
+ c.appendChild(el("p","sys","Past exam = 2021 midterm (same doctor). Lecture = slide questions. Notes = revision notes. Practice = new questions in the same style."));c.appendChild(box);v.appendChild(c);box.appendChild(quiz(Q))}
+function prog(){var c=el("div","card sys");c.appendChild(el("h2",null,"Achievement tracker"));
+ [1,2,3,4].forEach(function(i){var s=g(i),p=pct(i),r=el("div","row");r.appendChild(el("b",null,"Lecture "+i+" · "+p+"%"));var b=el("div","bar"),f=el("i");f.style.width=p+"%";b.appendChild(f);r.appendChild(b);
+  r.appendChild(el("div",null,(s.s?"✅":"⬜")+" Summary   "+(s.m?"✅":"⬜")+" Mind map   "+(s.c?"✅":"⬜")+" Critical thinking   "+(s.q>=60?"✅":"⬜")+" Quiz ≥60% (best: "+(s.q!=null?s.q+"%":"not taken")+")"));c.appendChild(r)});
+ var x=el("button","btn","Reset progress");x.onclick=function(){P={};sv();go(6)};c.appendChild(x);c.appendChild(el("p",null,"Progress is saved in this browser on this device."));v.appendChild(c)}
+// translate selection
+var tb=document.getElementById("tb"),tp=document.getElementById("tp"),smp=null,sel="";
+function chk(){setTimeout(function(){var s=window.getSelection(),t=s?s.toString().trim():"";tp.style.display="none";
+ if(t.length<2||t.length>400||!s.rangeCount){tb.style.display="none";return}sel=t;var r=s.getRangeAt(0).getBoundingClientRect();
+ tb.style.display="block";tb.style.top=(window.scrollY+r.bottom+6)+"px";tb.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.innerWidth-130))+"px"},200)}
+document.addEventListener("mouseup",chk);document.addEventListener("touchend",chk);document.addEventListener("keyup",chk);
+tb.onmousedown=function(e){e.preventDefault()};
+tb.onclick=async function(){var t=sel;tp.textContent="…";tp.style.display="block";tp.style.top=tb.style.top.replace("px","")*1+34+"px";tp.style.left=tb.style.left;tb.style.display="none";
+ try{var r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(t)+"&langpair=en%7Car");var j=await r.json();tp.textContent=(j&&j.responseData&&j.responseData.translatedText)||"Translation unavailable now."}catch(e){tp.textContent="Translation unavailable now. Check your connection."}};
+go(0);
+})();
+</script>
+</body>
+</html>
